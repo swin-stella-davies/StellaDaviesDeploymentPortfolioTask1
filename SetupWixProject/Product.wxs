@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+	<Product Id="*" Name="SetupWixProject" Language="1033" Version="1.0.0.0" Manufacturer="Stella Davies" UpgradeCode="b586e24a-6822-43b1-b619-f85e120c83f7">
+		<Package InstallerVersion="200" Compressed="yes" InstallScope="perMachine" />
+
+		<MajorUpgrade DowngradeErrorMessage="A newer version of [ProductName] is already installed." />
+		<MediaTemplate EmbedCab="yes"/>
+
+		<Feature Id="ProductFeature" Title="SetupWixProject" Level="1">
+			<ComponentGroupRef Id="ProductComponents" />
+		</Feature>
+	</Product>
+
+	<Fragment>
+		<Directory Id="TARGETDIR" Name="SourceDir">
+			<Directory Id="ProgramFilesFolder">
+				<Directory Id="StellaDaviesExampleInstaller" Name="SetupWixProject" />
+			</Directory>
+		</Directory>
+	</Fragment>
+
+	<Fragment>
+		<ComponentGroup Id="ProductComponents" Directory="StellaDaviesExampleInstaller">
+      <Component Id="StellaDaviesDeploymentPortfolioTask1.exe" Guid="4E30EFBC-5907-4802-B9DF-9E52927A014E" >
+        <File Id="StellaDaviesDeploymentPortfolioTask1.exe" Name="StellaDaviesDeploymentPortfolioTask1.exe" Source="$(var.StellaDaviesDeploymentPortfolioTask1.TargetDir)StellaDaviesDeploymentPortfolioTask1.exe"></File>
+      </Component>
+		</ComponentGroup>
+	</Fragment>
+</Wix>
